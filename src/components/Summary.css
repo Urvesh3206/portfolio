@@ -42,24 +42,73 @@
 
 .summary-text {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: -0.02em;
-  max-width: 900px;
-  margin-bottom: 5rem;
+  max-width: 920px;
+  margin-bottom: 4rem;
 }
 
 .summary-word {
   display: inline-block;
-  margin-right: 0.15em;
+  margin-right: 0.12em;
 }
 
-.summary-aside {
+/* Detail Cards */
+.summary-details-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.summary-detail-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  background: rgba(17, 17, 19, 0.5);
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.summary-detail-card:hover {
+  border-color: var(--color-accent-dim);
+  transform: translateY(-3px);
+}
+
+.summary-detail-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.summary-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.summary-detail-title {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.summary-detail-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Metric Strip */
+.summary-aside {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
-  max-width: 600px;
   padding-top: 3rem;
   border-top: 1px solid var(--color-border);
 }
@@ -72,7 +121,7 @@
 
 .summary-aside-number {
   font-family: var(--font-display);
-  font-size: 2.5rem;
+  font-size: 2.2rem;
   font-weight: 700;
   color: var(--color-accent);
   letter-spacing: -0.03em;
@@ -82,16 +131,13 @@
   font-family: var(--font-mono);
   font-size: 0.6rem;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   color: var(--color-text-muted);
+  line-height: 1.4;
 }
 
-@media (max-width: 768px) {
-  .summary {
-    padding: 6rem 1.5rem;
-  }
-  .summary-aside {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
+@media (max-width: 900px) {
+  .summary { padding: 6rem 1.5rem; }
+  .summary-details-grid { grid-template-columns: 1fr; }
+  .summary-aside { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 }

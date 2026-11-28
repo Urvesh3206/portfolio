@@ -110,8 +110,57 @@
   font-weight: 300;
   color: var(--color-text-secondary);
   line-height: 1.7;
-  max-width: 600px;
+  max-width: 650px;
+  margin-bottom: 1.5rem;
+}
+
+.exp-card-type {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent-dim);
+}
+
+.exp-achievements {
   margin-bottom: 2rem;
+  padding: 1.2rem 1.5rem;
+  border-left: 2px solid var(--color-accent-dim);
+  background: rgba(196, 240, 66, 0.02);
+}
+
+.exp-achievements-title {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-accent);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.exp-achievements-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.exp-achievements-list li {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.exp-achievements-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent-dim);
+  font-size: 0.75rem;
 }
 
 .exp-card-footer {

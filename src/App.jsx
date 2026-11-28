@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import { Canvas } from '@react-three/fiber'
 import Lenis from 'lenis'
 import gsap from 'gsap'
@@ -13,15 +13,20 @@ import Education from './components/Education'
 import Skills from './components/Skills'
 import Footer from './components/Footer'
 import Cursor from './components/Cursor'
+import Loader from './components/Loader'
 import './App.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function App() {
   const containerRef = useRef(null)
+  const [loaded, setLoaded] = useState(false)
+
+  const handleLoaded = useCallback(() => setLoaded(true), [])
 
   useEffect(() => {
-    // Highly-optimized, responsive smooth scrolling
+    if (!loaded) return
+
     const lenis = new Lenis({
       duration: 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -30,7 +35,6 @@ export default function App() {
       touchMultiplier: 1.5,
     })
 
-    // Update ScrollTrigger without triggering any React state changes
     lenis.on('scroll', ScrollTrigger.update)
 
     const updateLenis = (time) => {
@@ -44,40 +48,44 @@ export default function App() {
       lenis.destroy()
       gsap.ticker.remove(updateLenis)
     }
-  }, [])
+  }, [loaded])
 
   return (
     <div ref={containerRef} className="app">
-      <Cursor />
+      {!loaded && <Loader onComplete={handleLoaded} />}
       
-      {/* 3D Background Canvas - runs completely outside React render loop */}
-      <div className="canvas-container">
-        <Canvas
-          camera={{ position: [0, 0, 12], fov: 55 }}
-          dpr={[1, Math.min(typeof window !== 'undefined' ? window.devicePixelRatio : 1, 1.75)]}
-          gl={{
-            antialias: true,
-            alpha: true,
-            powerPreference: 'high-performance',
-            stencil: false,
-            depth: true,
-          }}
-        >
-          <FloatingScene />
-        </Canvas>
-      </div>
+      {loaded && (
+        <>
+          <Cursor />
+          
+          <div className="canvas-container">
+            <Canvas
+              camera={{ position: [0, 0, 12], fov: 55 }}
+              dpr={[1, Math.min(typeof window !== 'undefined' ? window.devicePixelRatio : 1, 1.75)]}
+              gl={{
+                antialias: true,
+                alpha: true,
+                powerPreference: 'high-performance',
+                stencil: false,
+                depth: true,
+              }}
+            >
+              <FloatingScene />
+            </Canvas>
+          </div>
 
-      {/* HTML Overlay */}
-      <div className="content-layer">
-        <Navbar />
-        <Hero />
-        <Summary />
-        <Experience />
-        <Projects />
-        <Education />
-        <Skills />
-        <Footer />
-      </div>
+          <div className="content-layer">
+            <Navbar />
+            <Hero />
+            <Summary />
+            <Experience />
+            <Projects />
+            <Education />
+            <Skills />
+            <Footer />
+          </div>
+        </>
+      )}
     </div>
   )
 }

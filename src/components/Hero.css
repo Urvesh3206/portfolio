@@ -351,6 +351,66 @@
   pointer-events: none;
 }
 
+/* CTA Buttons */
+.hero-cta-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  padding: 0.75rem 1.8rem;
+  text-decoration: none;
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-cta-primary:hover {
+  background: #d4ff52;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(196, 240, 66, 0.25);
+}
+
+.hero-cta-arrow {
+  transition: transform 0.3s ease;
+}
+
+.hero-cta-primary:hover .hero-cta-arrow {
+  transform: translateX(4px);
+}
+
+.hero-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+  background: none;
+  border: 1px solid var(--color-border);
+  padding: 0.75rem 1.8rem;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.hero-cta-secondary:hover {
+  border-color: var(--color-accent-dim);
+  color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
 /* Scroll Hint */
 .hero-scroll-hint {
   position: absolute;
